@@ -144,8 +144,8 @@ function setCombatHP(index,hp,max,isFoe=false){
  const txt=el.querySelector('.hpText');if(txt)txt.textContent=Math.max(0,Math.ceil(hp))+' / '+max;
  if(hp<=0)el.classList.add('dead')
 }
-function floatDamage(index,damage,isAlly){
- const el=$((isAlly?'ally-':'foe-')+index);if(!el)return;
+function floatDamage(index,damage,isFoe){
+ const el=$((isFoe?'foe-':'ally-')+index);if(!el)return;
  const tag=document.createElement('div');tag.className='damageFloat';tag.textContent='-'+Math.round(damage);el.appendChild(tag);setTimeout(()=>tag.remove(),750)
 }
 function spawnBattleFx(targetEl,heavy,isFoe){

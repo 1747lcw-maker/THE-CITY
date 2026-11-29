@@ -24,7 +24,7 @@ const groups=[
 ];
 groups.forEach(([org,list])=>list.forEach(row=>{let [name,tier,extra]=row.split('|');let syn=[org,'해결사'];if(extra)syn.push(extra);add(name,tier,syn,org)}));
 [['중지','도시 괴담'],['약지','도시 괴담'],['소지','도시 악몽'],['검계','도시 괴담'],['흑운회','도시 괴담'],['혈귀','도시 악몽'],['F사','도시 괴담'],['(구)G사','도시 전설'],['H사','도시 전설'],['K사','도시 괴담'],['M사','도시 괴담'],['N사','도시 괴담'],['R사','도시 전설'],['S사','도시 괴담'],['T사','도시 괴담'],['W사','도시 괴담'],['X사','도시 전설']].forEach(([n,t])=>add(n+' 소속원',t,[n]));
-let gold=10,turn=1,streak=0,team=[],shop=[];
+let gold=500,turn=1,streak=0,team=[],shop=[];
 const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)];
 function say(s){let p=document.createElement('p');p.textContent=s;$('log').prepend(p)}
 function roll(){let x=Math.random(),tier=x<.35?'뜬소문':x<.6?'도시 괴담':x<.8?'도시 전설':x<.92?'도시 질병':x<.98?'도시 악몽':x<.997?'도시의 별':'불순물';let a=data.filter(c=>c.tier===tier);return pick(a.length?a:data)}
